@@ -1,0 +1,24 @@
+# 此Dockerfile记录了完善后的环境配置
+# 基于原有的monolane镜像所做的改进
+
+FROM monolane:latest
+
+# 维护者信息
+LABEL maintainer="MonoLaneMapping Team"
+LABEL description="MonoLaneMapping C++ 开发环境，包含PCL和Eigen3"
+
+# 更新包管理器并安装必要的依赖
+RUN apt-get update && \
+    apt-get install -y \
+    libpcl-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# 说明：
+# - libpcl-dev (1.10.0) 会自动安装 libeigen3-dev (3.3.7)
+# - 这些库满足了CMakeLists.txt中的所有依赖要求
+
+# 工作目录
+WORKDIR /workspace/MonoLaneMapping_C++
+
+# 如需构建新镜像，使用以下命令：
+# docker build -t monolane:v2 .
